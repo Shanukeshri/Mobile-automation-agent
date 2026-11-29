@@ -1,0 +1,11 @@
+{
+  "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "candidate": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+  "architecture": "qwen2",
+  "sizeMB": 468.6,
+  "quantization": "Q4_K_M",
+  "status": "CACHED_OFFLINE",
+  "offlineReady": true,
+  "ramBudgetRequirementMB": 395,
+  "downloadTimestamp": "2026-11-29T17:06:04+05:30"
+}

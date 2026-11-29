@@ -1,0 +1,48 @@
+{
+  "name": "tva-assistant",
+  "version": "1.0.0",
+  "description": "Offline AI Smartphone Assistant with Accessibility Automation and Local LLM",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/ --ext .ts,.tsx",
+    "download:model": "node scripts/download_model.js"
+  },
+  "keywords": [
+    "android",
+    "offline-ai",
+    "accessibility-automation",
+    "llama-cpp",
+    "smartphone-assistant",
+    "local-llm"
+  ],
+  "author": "TVA Team",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "react": "18.2.0",
+    "react-native": "0.74.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.0",
+    "@babel/preset-env": "^7.24.0",
+    "@babel/preset-react": "^7.24.0",
+    "@babel/preset-typescript": "^7.24.0",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.24",
+    "@types/react": "^18.2.79",
+    "@types/react-native": "^0.73.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "typescript": "^5.4.2"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": ["<rootDir>/src", "<rootDir>/tests"],
+    "testMatch": ["**/*.test.ts", "**/*.test.tsx"],
+    "moduleFileExtensions": ["ts", "tsx", "js", "jsx", "json", "node"]
+  }
+}

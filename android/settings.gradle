@@ -1,0 +1,9 @@
+rootProject.name = 'TVA'
+
+include ':app'
+include ':assistant-core'
+include ':agent-test-lab'
+
+project(':assistant-core').projectDir = new File(rootProject.projectDir, 'assistant-core')
+project(':agent-test-lab').projectDir = new File(rootProject.projectDir, 'agent-test-lab')
+project(':app').projectDir = new File(rootProject.projectDir, 'app')

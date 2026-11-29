@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">TVA Assistant</string>
+    <string name="accessibility_service_description">TVA Accessibility Service enables offline smartphone automation, UI state inspection, and navigation without screenshots or internet.</string>
+</resources>

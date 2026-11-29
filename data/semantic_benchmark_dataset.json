@@ -1,0 +1,1169 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "name": "TVA Assistant Semantic Intent Generalization Dataset",
+    "description": "230 labeled benchmark sentences for calibrating and optimizing semantic similarity thresholds.",
+    "counts": {
+      "whatsapp": 100,
+      "amazon": 100,
+      "negative": 30,
+      "total": 230
+    }
+  },
+  "whatsapp_samples": [
+    {
+      "input": "send hello bro to 9510014815 on whatsapp",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "message 9510014815 hi on whatsapp",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send a message to mom saying dinner is ready on whatsapp",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "tell Alex on whatsapp that I will be late by 15 mins",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "on whatsapp send how are you doing to +919510014815",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "text 9876543210 please call me urgently on whatsapp",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "whatsapp 9510014815 hello bro",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send whatsapp message to John: where are the project keys?",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send msg to 9510014815 with text see you tomorrow on whatsapp",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send 9510014815 good morning on whatsapp",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "can you please message 9510014815 saying let us catch up on whatsapp",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "on wa text dad I am on my way home",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send hello bro on whatsapp to 9510014815",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send a whatsapp to 9510014815 saying hello bro",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "open whatsapp and send I reached office safely to Sarah",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "shoot a message on whatsapp to 9510014815 saying happy birthday",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "ping David on whatsapp asking where is the report",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "drop a text to mom on whatsapp that I got the grocery",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "hit up 9510014815 on wa with message are you coming today",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "dispatch whatsapp text to +919876543210: meeting starts in 10 minutes",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "ping bro on wa saying yo what is up",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "drop a message to sister on whatsapp saying happy anniversary",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "shoot a text to 9510014815 on whatsapp i am outside",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "text my friend rahul on whatsapp can you lend me your notes",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send a wa text to uncle congrats on the promotion",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "give a quick shout to 9510014815 on whatsapp check your email",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "let mom know on whatsapp that i am leaving now",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "notify boss on whatsapp i have completed the presentation",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "tell kevin on whatsapp the tickets are booked",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "inform 9510014815 on whatsapp flight got delayed by two hours",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "could you please send a whatsapp message to grandma saying we love you",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "would you message 9510014815 on whatsapp that package arrived",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "can you text dad on whatsapp pick up some milk on your way",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "i want to send a whatsapp text to my manager saying i am taking sick leave",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "please forward message to 9510014815 on whatsapp the code is 4492",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "kindly ping priya on whatsapp that the zoom link is ready",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "assist me to text 9510014815 on whatsapp have a great weekend",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "i need to whatsapp doctor saying can we reschedule appointment",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "help me send a whatsapp note to landlord rent has been transferred",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "would you mind texting 9510014815 on whatsapp are you free tonight",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send message to Emily on whatsapp see you at 7 pm",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "message michael on whatsapp did you get the invoice",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "text sophia on whatsapp call me when you are free",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "whatsapp daniel hey man long time no see",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "tell james on whatsapp dinner is at the Italian restaurant",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send whatsapp to olivia did you review the pull request",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "text lucas on whatsapp don't forget your umbrella today",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "message chloe on whatsapp happy new year to you and family",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "whatsapp benjamin the parcel was delivered to reception",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send text to mia on whatsapp running 5 minutes late",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send hello on whatsapp to +14155552671",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "message 09510014815 on whatsapp please approve request",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "text +447911123456 on whatsapp safe travels",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "whatsapp +91-9510014815 we are at the lobby",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send text message on whatsapp to 919510014815 are you awake",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "message 9822012345 on whatsapp check whatsapp group",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send wa message to 9890012345 the meeting is postponed",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "text 9123456789 on whatsapp thank you for your help",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "whatsapp 9765432100 please share the location",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send hi to 9011223344 on whatsapp",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "whatsapp mom urgent call me",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "text 9510014815 on wa sos pick up the phone",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send message on whatsapp to dad emergency please call back",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "quick text to alex on whatsapp where are you",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "whatsapp message to 9510014815 hurry up we are leaving",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "tell priya on whatsapp call police immediately",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "message brother on wa reach home fast",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send urgent whatsapp to team client has joined the call",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "text 9510014815 on whatsapp cancel the order now",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "whatsapp roommate open the main gate",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "on whatsapp message rohit the party is at 8",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "via whatsapp send to 9510014815 here is the address",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "through whatsapp text anita have a safe flight",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "using whatsapp tell rahul we won the match",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "on wa message team great work on the launch today",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "on whatsapp write to 9510014815 see you on monday",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "in whatsapp text ryan send me the document please",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "on wa send a note to sunny check your inbox",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "over whatsapp tell sam the game was cancelled",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "on whatsapp ping tanvi let me know once you reach",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "whatapp 9510014815 hello bro",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "whatsap message to mom i am coming home",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "watsapp text to 9510014815 how are you",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "watsap dad on my way",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send msg on whastapp to david dinner ready",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "msg 9876543210 on whatspp call me",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "text on whatapp to sister congratulations",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send whatsap to boss report sent",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "whatsappp 9510014815 good night",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send mesage on whatsapp to john see you soon",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "can you open my whatsapp and type a message to 9510014815 saying good luck for exams",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "i would like you to notify my mom on whatsapp that i am staying over at friend's place",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "please make sure you send a whatsapp greeting to aunt for her birthday",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "could you shoot over a quick message on whatsapp to 9510014815 saying thanks a lot",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "i want whatsapp to open and send a text to rohit saying we need to talk tomorrow",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "do me a favor and text 9510014815 on whatsapp confirming our reservation",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "kindly send a reminder on whatsapp to dentist confirming my 3pm slot",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "be so kind as to message 9510014815 on whatsapp i am waiting at the cafe",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "send a quick whatsapp update to my colleague that the server is back online",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    },
+    {
+      "input": "let 9510014815 know via whatsapp that i have received the payment successfully",
+      "expectedIntent": "whatsapp.send_message",
+      "packageName": "com.whatsapp"
+    }
+  ],
+  "amazon_samples": [
+    {
+      "input": "add black running shoes to my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add trousers to cart on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add a phone charger to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "put organic green tea into my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "open amazon and add wireless noise cancelling headphones to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "buy running shoes on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "search for water bottle on amazon and put it in cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazon add sony wh-1000xm5 to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "on amazon find mechanical keyboard and add to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "i want protein powder added to my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "order phone case from amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "please put a pair of cotton socks in my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "open amazon find shoes and add to cart it",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add usb c charging cable to amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "put yoga mat in cart on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add stainless steel water bottle to my cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "buy dental floss on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "order whey protein isolate from amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add coffee beans 1kg to amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add wireless gaming mouse to my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "toss black running shoes into my amazon basket",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "put wireless earbuds into my amazon shopping bag",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "drop a phone case in amazon basket",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "stick organic almonds into amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "place garlic powder in my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "chuck some AA batteries into my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "throw olive oil 1 liter in amazon basket",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "push laundry detergent to amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "slide paper towels into amazon shopping cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "tuck electric toothbrush in amazon basket",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "purchase air fryer on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "buy macbook air m3 sleeve on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "order hdmi cable 2 meter from amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "purchase gaming keyboard on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "buy kitchen knife set via amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "order resistance bands from amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "purchase instant pot pressure cooker on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "buy sunscreen spf 50 on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "order cat food pack of 12 from amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "buy led desk lamp on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "search for running shoes on amazon and add to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "find wireless mouse on amazon and put in cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "look up bluetooth speaker on amazon and add to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "search for winter jacket on amazon and put it in cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "find ergonomic office chair on amazon and add to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "look for dark roast coffee on amazon and add to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "search for gym duffle bag on amazon and put in cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "find hiking boots on amazon and add to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "look up power bank 20000mah on amazon and add to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "search for screen protector on amazon and add to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazon add airpods pro case to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazon put almond milk in cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazon buy cast iron skillet",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazon order ceramic coffee mug",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazon add multivitamin tablets to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazon put microfiber cleaning cloths in cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazon add thermal water flask to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazon order smart light bulb",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazon buy badminton racket set",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazon add foam roller to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "can you please add whey protein to my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "could you put dark chocolate in my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "i would like to buy running shoes on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "please help me order a laptop stand from amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "would you mind adding green tea bags to amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "kindly put a pack of ballpoint pens into my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "i want to purchase a wireless charger on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "could you find and add olive oil to my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "can you order some dog treats from amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "i need to add a car phone mount to amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add harry potter box set to amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "put atomic habits book into my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "order vitamin d3 capsules from amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add whey isolate chocolate flavor to amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "buy camping tent 4 person on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "put bicycle helmet in my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "order acoustic guitar strings from amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add scented candles pack of 4 to amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "buy beard grooming kit on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add non-stick frying pan to my amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazn add shoes to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add t-shirt to amzon basket",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "put shooes in amzn cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "order phne charger from amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add runing shoes to amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "buy water botle on amazon",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "put wireless ear buds in amazone cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "amazone order cotton bedsheet",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add protien powder to amzn cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "add keybord to amazon cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "on amazon add black sunglasses to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "in amazon put protein shaker bottle in cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "from amazon order dry cat food",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "on amazon buy wireless mechanical keyboard",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "to my amazon cart add a pack of sticky notes",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "into amazon cart put organic honey",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "on amazon shopping app add running shoes to cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "in my amazon basket add electric kettle",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "on amazon please put kitchen paper rolls in cart",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    },
+    {
+      "input": "from amazon get me a pair of noise cancelling headphones",
+      "expectedIntent": "amazon.add_product_to_cart",
+      "packageName": "com.amazon.mShop.android.shopping"
+    }
+  ],
+  "negative_samples": [
+    {
+      "input": "search lofi hip hop on youtube",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "open youtube and play coldplay yellow",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "find python programming tutorials on yt",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "on youtube search interstellar soundtrack",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "play hans zimmer live on youtube",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "watch funny cat videos on youtube",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "open youtube and search tech reviews",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "stream lo-fi chill beats on yt",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "search how to bake sourdough bread on youtube",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "play latest news highlights on youtube",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "turn on wifi in settings",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "disable bluetooth on my phone",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "increase screen brightness to maximum",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "open display settings",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "turn off mobile data",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "mute all media volume",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "toggle airplane mode on",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "open battery settings and check battery health",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "turn on dark mode in system settings",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "set an alarm for 7 am tomorrow morning",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "what is the capital of Australia",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "how far is the moon from the earth",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "calculate 25 percent of 480",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "what is the weather like in New York today",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "tell me an interesting scientific fact",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "translate good morning to French",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "who won the world cup in 2022",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "convert 100 US dollars to Euros",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "how many calories in an avocado",
+      "expectedIntent": "other",
+      "packageName": "other"
+    },
+    {
+      "input": "what time is sunset today",
+      "expectedIntent": "other",
+      "packageName": "other"
+    }
+  ]
+}
