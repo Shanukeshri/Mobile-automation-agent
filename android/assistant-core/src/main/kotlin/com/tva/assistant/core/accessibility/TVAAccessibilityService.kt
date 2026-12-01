@@ -130,19 +130,46 @@ class TVAAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Performs scroll gesture in active scrollable view
+     * Performs vertical scroll gesture using physical swipe so horizontal carousels
+     * (like Amazon product image galleries) or WebViews never hijack the scroll.
      */
     fun scroll(direction: String): Boolean {
+        val metrics = resources.displayMetrics
+        val width = metrics.widthPixels.toFloat()
+        val height = metrics.heightPixels.toFloat()
+        val x = width * 0.5f
+        val (startY, endY) = if (direction.equals("DOWN", ignoreCase = true)) {
+            Pair(height * 0.74f, height * 0.26f)
+        } else {
+            Pair(height * 0.26f, height * 0.74f)
+        }
+
+        val path = Path().apply {
+            moveTo(x, startY)
+            lineTo(x, endY)
+        }
+        val stroke = GestureDescription.StrokeDescription(path, 0, 320)
+        val gesture = GestureDescription.Builder().addStroke(stroke).build()
+        if (dispatchGesture(gesture, null, null)) {
+            return true
+        }
+
+        // Fallback to tall vertical scrollable node if gesture dispatch fails
         val root = rootInActiveWindow ?: return false
         val action = if (direction.equals("DOWN", ignoreCase = true)) {
             AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
         } else {
             AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
         }
+        val minVerticalHeight = (height * 0.45f).toInt()
 
         fun findAndScroll(node: AccessibilityNodeInfo): Boolean {
             if (node.isScrollable) {
-                return node.performAction(action)
+                val rect = Rect()
+                node.getBoundsInScreen(rect)
+                if (rect.height() >= minVerticalHeight) {
+                    return node.performAction(action)
+                }
             }
             for (i in 0 until node.childCount) {
                 val child = node.getChild(i)
@@ -307,5 +334,74 @@ class TVAAccessibilityService : AccessibilityService() {
         val success = target.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)
         target.recycle()
         return success
+    }
+
+    fun hasNodeById(viewId: String): Boolean {
+        val root = rootInActiveWindow ?: return false
+        val nodes = root.findAccessibilityNodeInfosByViewId(viewId)
+        val exists = nodes.isNotEmpty()
+        nodes.forEach { it.recycle() }
+        root.recycle()
+        return exists
+    }
+
+    /**
+     * Collects visible contact row candidates strictly from contact-name nodes
+     * (never message previews, timestamps, or Meta AI suggestions) so callers can
+     * apply exact word-count matching without clicking the wrong chat.
+     */
+    fun findContactCandidates(queryWords: List<String>): List<Pair<String, Rect>> {
+        val root = rootInActiveWindow ?: return emptyList()
+        val candidates = mutableListOf<Pair<String, Rect>>()
+        val seenKeys = mutableSetOf<String>()
+
+        fun traverse(node: AccessibilityNodeInfo) {
+            if (node.isVisibleToUser && !node.isEditable) {
+                val txt = node.text?.toString()?.trim()
+                if (!txt.isNullOrEmpty()) {
+                    val rect = Rect()
+                    node.getBoundsInScreen(rect)
+                    val resId = (node.viewIdResourceName ?: "").lowercase()
+                    val isExcluded = resId.contains("msg") ||
+                        resId.contains("message") ||
+                        resId.contains("date") ||
+                        resId.contains("time") ||
+                        resId.contains("status") ||
+                        resId.contains("toolbar") ||
+                        resId.contains("search") ||
+                        resId.contains("meta_ai")
+                    val isContactField = !isExcluded && (
+                        resId.contains("conversations_row_contact_name") ||
+                            resId.contains("contactpicker_row_name") ||
+                            resId.contains("row_contact_name") ||
+                            resId.contains("contact_name")
+                        )
+                    if (isContactField && rect.top > 220 && rect.height() > 15) {
+                        val lowerTxt = txt.lowercase()
+                        if (queryWords.all { w -> lowerTxt.contains(w.lowercase()) }) {
+                            val key = "${lowerTxt}_${rect.top}"
+                            if (seenKeys.add(key)) {
+                                candidates.add(Pair(txt, rect))
+                            }
+                        }
+                    }
+                }
+            }
+            for (i in 0 until node.childCount) {
+                val child = node.getChild(i)
+                if (child != null) {
+                    traverse(child)
+                    child.recycle()
+                }
+            }
+        }
+
+        traverse(root)
+        root.recycle()
+        return candidates
+    }
+
+    fun clickAtBounds(bounds: Rect): Boolean {
+        return clickCoordinates(bounds.exactCenterX(), bounds.exactCenterY())
     }
 }

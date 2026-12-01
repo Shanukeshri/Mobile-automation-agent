@@ -263,6 +263,12 @@ class MainActivity : AppCompatActivity() {
         // Welcome bubble
         addMessage(false, "Hello! I am your offline AI assistant. Tap a chip above or type any task.")
 
+        // Pre-warm dynamic app catalog & pre-learnt SQLite workflow library
+        mainScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            com.tva.assistant.core.intent.InstalledAppCatalog.refresh(this@MainActivity)
+            com.tva.assistant.core.db.WorkflowKnowledgeStore.getInstance(this@MainActivity).getAllWorkflows()
+        }
+
         checkAndPromptAccessibility()
     }
 
@@ -342,111 +348,26 @@ class MainActivity : AppCompatActivity() {
         progressBar.progress = 20
 
         mainScope.launch {
-            val parsed = SemanticIntentParser.parse(cmd)
-            statusText.text = "Resolved: ${parsed.intent}"
+            val parsed = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                SemanticIntentParser.parse(cmd, this@MainActivity)
+            }
+            statusText.text = "Resolved: ${parsed.intent} (${parsed.appName})"
             progressBar.progress = 40
 
-            when {
-                parsed.intent == "whatsapp.send_message" -> {
-                    val recipient = parsed.parameters["recipient"] ?: "9510014815"
-                    val message = parsed.parameters["message"] ?: "hi"
-                    executeWhatsAppMessage(recipient, message)
-                }
-                parsed.intent.endsWith(".add_product_to_cart") -> {
-                    val productQuery = parsed.parameters["query"] ?: "running shoes"
-                    val appName = parsed.parameters["app"] ?: "Amazon"
-                    executeShoppingAddToCart(parsed.packageName, appName, productQuery)
-                }
-                parsed.intent.endsWith(".search_product") -> {
-                    val productQuery = parsed.parameters["query"] ?: "running shoes"
-                    executeAmazonSearch(productQuery)
-                }
-                parsed.intent.endsWith(".view_cart") -> {
-                    executeAmazonViewCart()
-                }
-                parsed.intent == "youtube.search_video" -> {
-                    val query = parsed.parameters["query"] ?: "video"
-                    executeYouTubeSearch(query)
-                }
-                else -> {
-                    addMessage(false, "Executing general task on ${parsed.packageName}: ${parsed.actionSummary}")
-                }
+            if (parsed.missingParameters.isNotEmpty()) {
+                statusText.text = "Need missing info: ${parsed.missingParameters.joinToString(", ")}"
+                progressBar.progress = 0
+                addMessage(false, parsed.actionSummary)
+                return@launch
             }
-        }
-    }
 
-    private suspend fun executeShoppingAddToCart(packageName: String, appName: String, productQuery: String) {
-        statusText.text = "Starting $appName automation for \"$productQuery\"..."
-        progressBar.progress = 30
-        addMessage(false, "Launching $appName with glowing overlay to add \"$productQuery\" to cart...")
-
-        com.tva.assistant.core.service.AutomationExecutor.runShoppingAddToCart(this, packageName, appName, productQuery) { update ->
-            runOnUiThread {
-                statusText.text = update
-                progressBar.progress = 100
-                addMessage(false, update)
-            }
-        }
-    }
-
-    private suspend fun executeAmazonSearch(productQuery: String) {
-        statusText.text = "Searching Amazon for \"$productQuery\"..."
-        progressBar.progress = 50
-        addMessage(false, "Searching Amazon India for \"$productQuery\"...")
-
-        try {
-            val intent = packageManager.getLaunchIntentForPackage("in.amazon.mShop.android.shopping")
-            if (intent != null) {
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                startActivity(intent)
-                delay(1500)
-                statusText.text = "Search active for: $productQuery"
-                progressBar.progress = 85
-            }
-        } catch (e: Exception) {
-            addMessage(false, "Error: ${e.message}")
-        }
-    }
-
-    private suspend fun executeAmazonViewCart() {
-        statusText.text = "Opening Amazon Cart..."
-        progressBar.progress = 70
-        addMessage(false, "Opening Amazon shopping cart...")
-        try {
-            val intent = packageManager.getLaunchIntentForPackage("in.amazon.mShop.android.shopping")
-            intent?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            if (intent != null) startActivity(intent)
-        } catch (e: Exception) {
-            addMessage(false, "Error: ${e.message}")
-        }
-    }
-
-    private suspend fun executeYouTubeSearch(query: String) {
-        statusText.text = "Opening YouTube for \"$query\"..."
-        progressBar.progress = 60
-        addMessage(false, "Searching YouTube for \"$query\"...")
-        try {
-            val intent = Intent(Intent.ACTION_SEARCH).apply {
-                setPackage("com.google.android.youtube")
-                putExtra("query", query)
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            startActivity(intent)
-        } catch (e: Exception) {
-            addMessage(false, "YouTube error: ${e.message}")
-        }
-    }
-
-    private suspend fun executeWhatsAppMessage(phone: String, msg: String) {
-        statusText.text = "Starting WhatsApp automation for $phone..."
-        progressBar.progress = 30
-        addMessage(false, "Opening WhatsApp with glowing overlay to send \"$msg\" to $phone...")
-
-        com.tva.assistant.core.service.AutomationExecutor.runWhatsAppSend(this, phone, msg) { update ->
-            runOnUiThread {
-                statusText.text = update
-                progressBar.progress = 100
-                addMessage(false, update)
+            addMessage(false, "Plan: ${parsed.actionSummary}")
+            com.tva.assistant.core.service.AutomationExecutor.executeGoal(this@MainActivity, parsed) { update ->
+                runOnUiThread {
+                    statusText.text = update
+                    progressBar.progress = 100
+                    addMessage(false, update)
+                }
             }
         }
     }

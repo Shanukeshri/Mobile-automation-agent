@@ -16,8 +16,15 @@ object SemanticSimilarityEngine {
 
     val CALIBRATED_THRESHOLDS = mapOf(
         "whatsapp.send_message" to 0.153,
-        "amazon.add_product_to_cart" to 0.160,
-        "youtube.search_video" to 0.280
+        "commerce.add_to_cart" to 0.160,
+        "youtube.search_video" to 0.250,
+        "system.wifi" to 0.220,
+        "system.bluetooth" to 0.220,
+        "system.display" to 0.220,
+        "system.alarm" to 0.220,
+        "system.dial" to 0.220,
+        "sms.send_message" to 0.220,
+        "browser.open_url" to 0.220
     )
 
     private val CONCEPT_CLUSTERS = mapOf(
@@ -28,17 +35,25 @@ object SemanticSimilarityEngine {
             "tell" to 2.0, "shoot" to 2.0, "drop" to 2.0, "notify" to 2.2, "inform" to 2.2,
             "saying" to 1.8, "chat" to 2.0, "reach" to 1.6, "write" to 1.8, "shout" to 1.8, "dispatch" to 2.0
         ),
-        "amazon.add_product_to_cart" to mapOf(
-            "amazon" to 4.0, "amzn" to 3.8, "amazn" to 3.8, "amzon" to 3.8, "amazone" to 3.8,
-            "cart" to 3.2, "basket" to 3.0, "bag" to 2.5,
-            "buy" to 2.5, "purchase" to 2.5, "order" to 2.5,
-            "toss" to 2.2, "stick" to 2.0, "chuck" to 2.0, "throw" to 2.0, "place" to 2.0, "put" to 2.0, "add" to 2.0,
+        "commerce.add_to_cart" to mapOf(
+            "amazon" to 2.5, "flipkart" to 2.5, "myntra" to 2.5, "swiggy" to 2.5, "zomato" to 2.5,
+            "blinkit" to 2.5, "zepto" to 2.5, "amzn" to 2.5, "fk" to 2.5,
+            "cart" to 3.4, "basket" to 3.2, "bag" to 2.6,
+            "buy" to 2.6, "purchase" to 2.6, "order" to 2.6,
+            "toss" to 2.2, "stick" to 2.0, "chuck" to 2.0, "throw" to 2.0, "place" to 2.0, "put" to 2.0, "add" to 2.2,
             "shopping" to 2.0, "item" to 1.5, "product" to 1.5
         ),
         "youtube.search_video" to mapOf(
-            "youtube" to 4.0, "yt" to 3.8, "video" to 2.5, "play" to 2.5, "stream" to 2.5, "watch" to 2.2,
-            "song" to 2.2, "music" to 2.2, "track" to 2.0, "tutorial" to 2.0
-        )
+            "youtube" to 3.5, "yt" to 3.4, "spotify" to 3.0, "video" to 2.6, "play" to 2.6,
+            "stream" to 2.5, "watch" to 2.3, "song" to 2.4, "music" to 2.4, "track" to 2.2, "tutorial" to 2.0
+        ),
+        "system.wifi" to mapOf("wifi" to 4.0, "wi-fi" to 4.0, "wireless" to 2.0, "internet" to 1.8, "network" to 1.8),
+        "system.bluetooth" to mapOf("bluetooth" to 4.0, "bt" to 3.2, "pair" to 2.2, "earbuds" to 1.6, "headset" to 1.6),
+        "system.display" to mapOf("brightness" to 3.5, "display" to 3.2, "screen" to 2.2, "dark" to 2.0),
+        "system.alarm" to mapOf("alarm" to 4.0, "wake" to 2.6, "reminder" to 2.0, "clock" to 2.4),
+        "system.dial" to mapOf("call" to 3.5, "dial" to 3.8, "phone" to 2.2, "ring" to 2.4),
+        "sms.send_message" to mapOf("sms" to 4.0, "text" to 1.5),
+        "browser.open_url" to mapOf("website" to 3.2, "url" to 3.5, "http" to 3.5, "https" to 3.5, "browse" to 2.6, "chrome" to 2.5)
     )
 
     private val INTENT_PROTOTYPES = mapOf(
@@ -53,39 +68,24 @@ object SemanticSimilarityEngine {
             "drop a text to mom on whatsapp",
             "dispatch whatsapp text to contact",
             "on whatsapp send message to recipient",
-            "whatsapp doctor can we reschedule appointment",
-            "watsapp text to someone how are you",
-            "msg contact on whatspp call me",
-            "inform contact on whatsapp update",
-            "send whatsap to contact message sent",
-            "quick text to alex on whatsapp where are you",
-            "via whatsapp send to contact here is the address",
-            "notify boss on whatsapp task completed",
-            "let contact know on whatsapp that i arrived",
             "watsap dad on my way",
             "dm on whatsapp message"
         ),
-        "amazon.add_product_to_cart" to listOf(
-            "add product to my amazon cart",
-            "add items to cart on amazon",
-            "put product into my amazon cart",
-            "buy running shoes on amazon",
-            "order product from amazon",
-            "search for item on amazon and put it in cart",
-            "amazon add product to cart",
-            "toss product into my amazon basket",
-            "purchase item on amazon",
-            "find item on amazon and add to cart",
-            "add stainless steel water bottle to my cart",
-            "put product in cart on amazon",
-            "tuck item in amazon basket",
-            "stick item into amazon cart",
-            "place product in my cart",
-            "order product pack from amazon",
-            "chuck items into my amazon cart",
-            "amazon put item in cart",
-            "shopping bag add product amazon",
-            "throw item in amazon basket"
+        "commerce.add_to_cart" to listOf(
+            "add product to my cart",
+            "add items to cart on shopping app",
+            "put product into my cart",
+            "buy running shoes",
+            "order product from store",
+            "search for item and put it in cart",
+            "add product to basket",
+            "toss product into my basket",
+            "purchase item online",
+            "find item and add to cart",
+            "add to flipkart cart",
+            "add to amazon cart",
+            "order food on swiggy or zomato",
+            "buy clothes on myntra"
         ),
         "youtube.search_video" to listOf(
             "search video on youtube",
@@ -93,9 +93,15 @@ object SemanticSimilarityEngine {
             "find tutorial on yt",
             "stream music on youtube",
             "watch video on youtube",
-            "play latest tracks on youtube",
-            "look up tutorials on yt"
-        )
+            "play music on spotify"
+        ),
+        "system.wifi" to listOf("turn on wifi", "turn off wifi", "open wifi settings", "toggle wifi network"),
+        "system.bluetooth" to listOf("turn on bluetooth", "turn off bluetooth", "open bluetooth settings", "pair bluetooth"),
+        "system.display" to listOf("open display settings", "adjust screen brightness", "enable dark mode"),
+        "system.alarm" to listOf("set an alarm for morning", "wake me up at 7 am", "create alarm"),
+        "system.dial" to listOf("call phone number", "dial contact number", "make a voice call"),
+        "sms.send_message" to listOf("send an sms message", "send regular sms text"),
+        "browser.open_url" to listOf("open website url", "browse webpage in chrome")
     )
 
     private val STOPWORDS = setOf(
@@ -178,9 +184,9 @@ object SemanticSimilarityEngine {
                 val root = t.replace("$", "")
                 if (root in listOf("wha", "hat", "ats", "tsa", "sap", "app", "wat", "wats")) {
                     boost = max(boost, 2.5)
-                } else if (root in listOf("ama", "maz", "azo", "zon", "amz")) {
-                    boost = max(boost, 2.5)
-                } else if (root in listOf("car", "art", "bas", "ask", "ske", "ket")) {
+                } else if (root in listOf("ama", "maz", "azo", "zon", "amz", "fli", "lip", "ipk", "pka", "kar", "art")) {
+                    boost = max(boost, 2.4)
+                } else if (root in listOf("car", "bas", "ask", "ske", "ket")) {
                     boost = max(boost, 2.0)
                 }
             }
@@ -238,36 +244,32 @@ object SemanticSimilarityEngine {
     fun classify(query: String): SemanticClassificationResult {
         val scores = computeIntentScores(query)
 
-        var bestIntent = "device.general_action"
-        var bestPackage = "com.android.launcher"
+        var bestIntent = "app.execute_goal"
+        var bestPackage = ""
         var bestScore = 0.0
         var isMatch = false
 
-        val waThreshold = CALIBRATED_THRESHOLDS["whatsapp.send_message"] ?: 0.153
-        val waScore = scores["whatsapp.send_message"] ?: 0.0
-        if (waScore >= waThreshold && waScore > bestScore) {
-            bestIntent = "whatsapp.send_message"
-            bestPackage = "com.whatsapp"
-            bestScore = waScore
-            isMatch = true
-        }
+        val pkgByIntent = mapOf(
+            "whatsapp.send_message" to "com.whatsapp",
+            "commerce.add_to_cart" to "",
+            "youtube.search_video" to "com.google.android.youtube",
+            "system.wifi" to "com.android.settings",
+            "system.bluetooth" to "com.android.settings",
+            "system.display" to "com.android.settings",
+            "system.alarm" to "com.android.deskclock",
+            "system.dial" to "com.android.dialer",
+            "sms.send_message" to "com.google.android.apps.messaging",
+            "browser.open_url" to "com.android.chrome"
+        )
 
-        val amzThreshold = CALIBRATED_THRESHOLDS["amazon.add_product_to_cart"] ?: 0.160
-        val amzScore = scores["amazon.add_product_to_cart"] ?: 0.0
-        if (amzScore >= amzThreshold && amzScore > bestScore) {
-            bestIntent = "amazon.add_product_to_cart"
-            bestPackage = "in.amazon.mShop.android.shopping"
-            bestScore = amzScore
-            isMatch = true
-        }
-
-        val ytThreshold = CALIBRATED_THRESHOLDS["youtube.search_video"] ?: 0.280
-        val ytScore = scores["youtube.search_video"] ?: 0.0
-        if (ytScore >= ytThreshold && ytScore > bestScore) {
-            bestIntent = "youtube.search_video"
-            bestPackage = "com.google.android.youtube"
-            bestScore = ytScore
-            isMatch = true
+        for ((intent, threshold) in CALIBRATED_THRESHOLDS) {
+            val score = scores[intent] ?: 0.0
+            if (score >= threshold && score > bestScore) {
+                bestIntent = intent
+                bestPackage = pkgByIntent[intent] ?: ""
+                bestScore = score
+                isMatch = true
+            }
         }
 
         return SemanticClassificationResult(
