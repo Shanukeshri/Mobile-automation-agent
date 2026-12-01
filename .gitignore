@@ -9,3 +9,4 @@ dist/
 coverage/
 node_modules
 *.pdf
+*.gguf
